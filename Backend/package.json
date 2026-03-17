@@ -13,7 +13,10 @@
     "start:prod": "node dist/index.js",
     "check": "biome check --write",
     "test": "vitest run",
-    "test:cov": "vitest run --coverage"
+    "test:cov": "vitest run --coverage",
+    "migration:run": "node --import=tsx node_modules/typeorm/cli.js migration:run -d src/database/dataSource.ts",
+    "migration:revert": "node --import=tsx node_modules/typeorm/cli.js migration:revert -d src/database/dataSource.ts",
+    "seed": "node --import=tsx src/database/seeds/seedPlans.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "7.3.4",

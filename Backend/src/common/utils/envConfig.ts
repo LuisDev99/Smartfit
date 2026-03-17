@@ -8,13 +8,19 @@ const envSchema = z.object({
 
 	HOST: z.string().min(1).default("localhost"),
 
-	PORT: z.coerce.number().int().positive().default(8080),
+	PORT: z.coerce.number().int().positive().default(3000),
 
-	CORS_ORIGIN: z.string().url().default("http://localhost:8080"),
+	CORS_ORIGIN: z.string().url().default("http://localhost:5173"),
 
 	COMMON_RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(1000),
 
 	COMMON_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(1000),
+
+	DB_HOST: z.string().min(1).default("localhost"),
+	DB_PORT: z.coerce.number().int().positive().default(5432),
+	DB_USER: z.string().min(1).default("smartfit"),
+	DB_PASSWORD: z.string().min(1).default("smartfit"),
+	DB_NAME: z.string().min(1).default("smartfit"),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
