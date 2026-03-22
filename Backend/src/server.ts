@@ -2,6 +2,7 @@ import cors from "cors";
 import express, { type Express } from "express";
 import helmet from "helmet";
 import { pino } from "pino";
+import { checkInRouter } from "@/api/checkIn/checkInRouter";
 import { healthCheckRouter } from "@/api/healthCheck/healthCheckRouter";
 import { memberRouter } from "@/api/member/memberRouter";
 import { membershipRouter } from "@/api/membership/membershipRouter";
@@ -30,6 +31,7 @@ app.use(rateLimiter);
 app.use(requestLogger);
 
 // Routes
+app.use("/check-ins", checkInRouter);
 app.use("/health-check", healthCheckRouter);
 app.use("/members", memberRouter);
 app.use("/memberships", membershipRouter);
