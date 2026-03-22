@@ -2,12 +2,14 @@ import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-open
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
 import { memberRegistry } from "@/api/member/memberRouter";
+import { membershipRegistry } from "@/api/membership/membershipRouter";
+import { planRegistry } from "@/api/plan/planRouter";
 import { userRegistry } from "@/api/user/userRouter";
 
 export type OpenAPIDocument = ReturnType<OpenApiGeneratorV3["generateDocument"]>;
 
 export function generateOpenAPIDocument(): OpenAPIDocument {
-	const registry = new OpenAPIRegistry([healthCheckRegistry, memberRegistry, userRegistry]);
+	const registry = new OpenAPIRegistry([healthCheckRegistry, memberRegistry, membershipRegistry, planRegistry, userRegistry]);
 	const generator = new OpenApiGeneratorV3(registry.definitions);
 
 	return generator.generateDocument({
