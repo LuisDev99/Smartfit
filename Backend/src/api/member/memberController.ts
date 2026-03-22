@@ -15,7 +15,7 @@ class MemberController {
 	};
 
 	public get: RequestHandler = async (req: Request, res: Response) => {
-		const result = await memberService.findById(req.params.id);
+		const result = await memberService.findById(req.params.id as string);
 		res.status(result.statusCode).send(result);
 	};
 }

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: smartfit
+      POSTGRES_PASSWORD: smartfit
+      POSTGRES_DB: smartfit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartfit"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./Backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      CORS_ORIGIN: http://localhost:5173
+      COMMON_RATE_LIMIT_WINDOW_MS: 1000
+      COMMON_RATE_LIMIT_MAX_REQUESTS: 1000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: smartfit
+      DB_PASSWORD: smartfit
+      DB_NAME: smartfit
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

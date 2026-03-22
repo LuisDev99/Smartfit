@@ -10,7 +10,7 @@ class MembershipController {
 	};
 
 	public cancel: RequestHandler = async (req: Request, res: Response) => {
-		const result = await membershipService.cancel(req.params.id);
+		const result = await membershipService.cancel(req.params.id as string);
 		res.status(result.statusCode).send(result);
 	};
 }
